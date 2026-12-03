@@ -40,6 +40,7 @@ public class StandaloneCommandsTest {
 | [`ClusterExtensionTest`](src/test/java/io/github/sullis/playground/redis/ClusterExtensionTest.java) | three shards | `RedisCluster` forms a ready cluster when used as a plain `@RegisterExtension` field |
 | [`FixtureContractTest`](src/test/java/io/github/sullis/playground/redis/FixtureContractTest.java) | none | the guards that reject a topology which could not work, and the teardown of one that was declared but never started |
 | [`FailedStartTest`](src/test/java/io/github/sullis/playground/redis/FailedStartTest.java) | three shards; primary + replica, each on a deliberately broken image | a fixture whose start fails partway leaves no container running |
+| [`RedisClusterTest`](src/test/java/io/github/sullis/playground/redis/RedisClusterTest.java) | none | the cluster fixture's failure paths: a bound port is not free, the port search gives up, and a client or container that throws on teardown does not stop the rest of it |
 
 `ReplicationTest` and `ClusterTest` run once per supported Redis major — 7 and 8 today, pinned to
 exact patches in [`RedisImage`](src/main/java/io/github/sullis/playground/redis/RedisImage.java) —
