@@ -50,8 +50,8 @@ unparameterized tests run `RedisImage.DEFAULT_REDIS_IMAGE`, the newest supported
 
 ## Requirements
 
-- Java 17 or newer (`.sdkmanrc` pins `21.0.13.1+2-tem`; run `sdk env` to use it). The compiler targets
-  17, and CI builds on 17 and 21.
+- Java 17 or newer (`.sdkmanrc` pins `21.0.13.1+2-tem`; run `sdk env` to use it). The compiler
+  targets 17, and CI builds on 17 and 21.
 - A running Docker daemon, reachable by Testcontainers
 - Maven 3.9+ (no wrapper; CI invokes `mvn` directly)
 
@@ -73,12 +73,12 @@ A run narrowed to one class trips the coverage floor described below, so those r
 Three checks run before any container starts, so that a build broken in these ways fails in
 seconds rather than after the suite. The enforcer rules hold the Maven and Java floors above and
 reject a dependency that resolves *below* a version something else asked for, which would otherwise
-surface at runtime as a `NoSuchMethodError` rather than at build time. The compiler runs `-Xlint:all` with
-warnings fatal. The javadoc pass publishes nothing: it is there to catch a `{@link}` left pointing
-at a method that has since been renamed. It runs over the tests as well as the fixtures, because
-the test classes are the ones that explain themselves by naming classes they never call. Missing
-`@param`/`@return` tags are deliberately not an error, because both trees explain themselves in
-prose rather than in tag boilerplate.
+surface at runtime as a `NoSuchMethodError` rather than at build time. The compiler runs
+`-Xlint:all` with warnings fatal. The javadoc pass publishes nothing: it is there to catch a
+`{@link}` left pointing at a method that has since been renamed. It runs over the tests as well as
+the fixtures, because the test classes are the ones that explain themselves by naming classes they
+never call. Missing `@param`/`@return` tags are deliberately not an error, because both trees
+explain themselves in prose rather than in tag boilerplate.
 
 ## Fixtures
 
@@ -140,9 +140,9 @@ Unlike the replication fixture, a cluster runs all of its nodes in **one** conta
 `127.0.0.1` on ports published one-to-one to the host and drawn consecutively from a random base
 between 20000 and 32000 — below where Linux starts handing out ephemeral ports, so that nothing
 else on the machine is being offered the same ones. A cluster client is given seed addresses but
-then connects to the ones the cluster *advertises*, and loopback is the only address that means the same thing to a peer node and
-to a test JVM on the host. `RedisCluster`'s class comment has the long version, including why
-`--cluster-announce-ip` does not rescue a container-per-node shape.
+then connects to the ones the cluster *advertises*, and loopback is the only address that means the
+same thing to a peer node and to a test JVM on the host. `RedisCluster`'s class comment has the
+long version, including why `--cluster-announce-ip` does not rescue a container-per-node shape.
 
 Jedis has no read-preference to set on a standalone connection, so "read from the replica" is
 spelled here as a second connection pointed at that replica, and a node-local question inside a
