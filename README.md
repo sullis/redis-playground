@@ -50,7 +50,7 @@ unparameterized tests run `RedisImage.DEFAULT_REDIS_IMAGE`, the newest supported
 
 ## Requirements
 
-- Java 17 or newer (`.sdkmanrc` pins `25.0.2-tem`; run `sdk env` to use it). The compiler targets
+- Java 17 or newer (`.sdkmanrc` pins `21.0.13.1+2-tem`; run `sdk env` to use it). The compiler targets
   17, and CI builds on 17 and 21.
 - A running Docker daemon, reachable by Testcontainers
 - Maven 3.9+ (no wrapper; CI invokes `mvn` directly)
