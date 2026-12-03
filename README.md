@@ -31,29 +31,36 @@ public class StandaloneCommandsTest {
 
 ## What it covers
 
+Tests of what Redis does:
+
 | Test | Topology | Asserts |
 | --- | --- | --- |
 | [`StandaloneCommandsTest`](src/test/java/io/github/sullis/playground/redis/StandaloneCommandsTest.java) | one node | the server reports itself as a standalone primary; writes read back and show up in `RANDOMKEY` |
 | [`AuthenticationTest`](src/test/java/io/github/sullis/playground/redis/AuthenticationTest.java) | primary + replica, `requirepass` | the server holds the password it was given; an unauthenticated client is refused with `NOAUTH` and an authenticated one is served; the replica authenticated to the primary and is replicating |
 | [`ReplicationTest`](src/test/java/io/github/sullis/playground/redis/ReplicationTest.java) | primary + replica | the primary runs the version under test; both nodes report the replication link up; a primary write is readable from the replica; the replica rejects writes |
 | [`ClusterTest`](src/test/java/io/github/sullis/playground/redis/ClusterTest.java) | three shards | every node runs the version under test in cluster mode; a client discovers every node from a single seed address; every node agrees the slots are covered; a key lands only on the shard owning its slot |
+
+Tests of the fixtures themselves, so that the ones above can be trusted:
+
+| Test | Topology | Asserts |
+| --- | --- | --- |
 | [`ClusterExtensionTest`](src/test/java/io/github/sullis/playground/redis/ClusterExtensionTest.java) | three shards | `RedisCluster` forms a ready cluster when used as a plain `@RegisterExtension` field |
 | [`FixtureContractTest`](src/test/java/io/github/sullis/playground/redis/FixtureContractTest.java) | none | the guards that reject a topology which could not work, and the teardown of one that was declared but never started |
 | [`FailedStartTest`](src/test/java/io/github/sullis/playground/redis/FailedStartTest.java) | three shards; primary + replica, each on a deliberately broken image | a fixture whose start fails partway leaves no container running |
 | [`RedisClusterTest`](src/test/java/io/github/sullis/playground/redis/RedisClusterTest.java) | none | the cluster fixture's failure paths: a bound port is not free, the port search gives up, and a client or container that throws on teardown does not stop the rest of it |
 | [`RedisReplicationTest`](src/test/java/io/github/sullis/playground/redis/RedisReplicationTest.java) | none | the replication fixture's teardown: a client that throws on close, or a container that throws on stop, does not stop the rest of it |
 
-`ReplicationTest` and `ClusterTest` run once per supported Redis major — 7 and 8 today, pinned to
-exact patches in [`RedisImage`](src/main/java/io/github/sullis/playground/redis/RedisImage.java) —
-because the reply formats they assert on (`role:master`, `connected_slaves`, `CLUSTER INFO` fields)
+`ReplicationTest` and `ClusterTest` run once per supported Redis major (see
+`RedisImage.SUPPORTED_MAJORS`), each pinned to an exact patch in
+[`RedisImage`](src/main/java/io/github/sullis/playground/redis/RedisImage.java), because the reply formats they assert on (`role:master`, `connected_slaves`, `CLUSTER INFO` fields)
 are a protocol surface, and a major release is the place to change one. A pin is a patch rather
 than a floating `7` or `latest` so that a run either reproduces or is not evidence of anything. The
 unparameterized tests run `RedisImage.DEFAULT_REDIS_IMAGE`, the newest supported major.
 
 ## Requirements
 
-- Java 17 or newer (`.sdkmanrc` pins `21.0.13.1+2-tem`; run `sdk env` to use it). The compiler
-  targets 17, and CI builds on 17 and 21.
+- Java 17 or newer (`.sdkmanrc` pins the JDK used day to day; run `sdk env` to use it). The
+  compiler targets 17, and CI builds on 17 and 21.
 - A running Docker daemon, reachable by Testcontainers
 - Maven 3.9+ (no wrapper; CI invokes `mvn` directly)
 
@@ -187,21 +194,17 @@ The floor applies to the fixtures as a whole, so a run narrowed to one class wil
 mvn -ntp test -Dtest=ClusterTest -Djacoco.check.skip=true
 ```
 
-## Testcontainers
+## Further reading
 
-- [Testcontainers Redis module](https://testcontainers.com/modules/redis/)
-- [testcontainers-redis java library](https://github.com/redis-field-engineering/testcontainers-redis)
-
-## Apache NiFi and Redis
-
-- [nifi-redis-bundle](https://github.com/apache/nifi/tree/main/nifi-extension-bundles/nifi-redis-bundle)
-- [NiFi Redis testcontainers](https://github.com/apache/nifi/tree/main/nifi-extension-bundles/nifi-redis-bundle/nifi-redis-extensions/src/test/java/org/apache/nifi/redis/testcontainers)
-
-## Redis resources
-
-- [Jedis](https://github.com/redis/jedis)
-- [official Docker image](https://hub.docker.com/_/redis)
+- [Testcontainers Redis module](https://testcontainers.com/modules/redis/) and the
+  [testcontainers-redis](https://github.com/redis-field-engineering/testcontainers-redis) library,
+  for a packaged alternative to the fixtures here
+- [Jedis](https://github.com/redis/jedis), the client every test uses
+- [Official Docker image](https://hub.docker.com/_/redis)
 - [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+- [Apache NiFi's Redis bundle](https://github.com/apache/nifi/tree/main/nifi-extension-bundles/nifi-redis-bundle),
+  whose [Testcontainers-based tests](https://github.com/apache/nifi/tree/main/nifi-extension-bundles/nifi-redis-bundle/nifi-redis-extensions/src/test/java/org/apache/nifi/redis/testcontainers)
+  are another real-world example
 
 ## Related work
 
