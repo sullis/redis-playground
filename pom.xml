@@ -32,9 +32,8 @@
          The cleanup in start() is reached, by FailedStartTest starting each fixture on an image
          broken so that it fails partway. RedisClusterTest reaches the cluster's port search giving
          up and the catch blocks in close() that log and carry on, with a held socket and a
-         connection or container that throws, and without starting a container. What the suite
-         still does not reach is the same failure handling in RedisReplication's close(). Treat a
-         drop below this as real. -->
+         connection or container that throws, and RedisReplicationTest does the same for that
+         fixture's close(), all without starting a container. Treat a drop below this as real. -->
     <jacoco.minimum.coverage>0.95</jacoco.minimum.coverage>
     <!-- An escape hatch for a partial run: fixture coverage is not a meaningful number when
          surefire was pointed at one class, so -Dtest=Foo wants this set too. -->
