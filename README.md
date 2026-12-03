@@ -201,9 +201,12 @@ mvn -ntp test -Dtest=ClusterTest -Djacoco.check.skip=true
 - [official Docker image](https://hub.docker.com/_/redis)
 - [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
 
+## Related work
+
+- [valkey-playground](https://github.com/sullis/valkey-playground) — the same fixtures and tests
+  against Valkey, using valkey-glide instead of Jedis. Use it for a Valkey image, which these
+  fixtures do not support.
+
 ## License
 
 [Apache License 2.0](LICENSE)
-
-## Related work
-- https://github.com/sullis/valkey-playground
